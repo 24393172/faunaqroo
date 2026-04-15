@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id            Int            @id @default(autoincrement())
+  nombre        String
+  email         String         @unique
+  avistamientos Avistamiento[]
+}
+
+model Especie {
+  id            Int            @id @default(autoincrement())
+  nombre        String
+  avistamientos Avistamiento[]
+}
+
+model Avistamiento {
+  id         Int      @id @default(autoincrement())
+  fecha      DateTime
+  ubicacion  String
+  usuarioId  Int
+  especieId  Int
+
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id])
+  especie    Especie  @relation(fields: [especieId], references: [id])
+}
